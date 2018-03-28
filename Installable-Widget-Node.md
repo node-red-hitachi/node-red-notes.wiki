@@ -7,17 +7,6 @@ Currently, Node-RED Dashboard do not allow installing user created widget nodes.
 - Basic node code (HTML and JavaScript) structure follows those of template node (but can be arbitrary),
 - Support code generation from existing **TEMPLATE** node using nodegen tool (optional).
 
-> Comment from DCJ:
->
-> The problem that I haven't worked out is that it isn't just about ui.add.
->
-> Quite a few widgets have extra code in  src/components/ui-component/templates/ui-component-ctrl.js
-> 
-> Could this also be abstracted back up to ui.add in some way ? and thus allow nodes to add their own functions > there instead ? (I've not scrutinised it enough to know yet). As many of these are to do with initialising the > widgets internal functions would this conflict with proposal 2) re the timing of loading and create a sequencing issue ? (or would it help tidy it up ?)
->
-> In some ways option ii) is too broad - it could allow any extra node to try to build on top of any other node  > - I think while we possibly do want to do this - I think we want to restrict which nodes extend what, or have > some way to stop nodes being extended unless they explicitly declare they can be.
->
-> Finally I go back to the overall "bigger picture" thought... Is dashboard the right thing to extend ? -  seeing as it is based on Angular 1 - and we don't want to move to typescript / Angular4,5,etc
 
 ### Problems & Proposal
 
@@ -136,4 +125,14 @@ Currently, Node-RED Dashboard do not allow installing user created widget nodes.
   };
   ```
 
-  ​
+> Comment from DCJ:
+>
+> The problem that I haven't worked out is that it isn't just about ui.add.
+>
+> Quite a few widgets have extra code in  src/components/ui-component/templates/ui-component-ctrl.js
+> 
+> Could this also be abstracted back up to ui.add in some way ? and thus allow nodes to add their own functions  there instead ? (I've not scrutinised it enough to know yet). As many of these are to do with initialising the widgets internal functions would this conflict with proposal 2) re the timing of loading and create a sequencing issue ? (or would it help tidy it up ?)
+>
+> In some ways option ii) is too broad - it could allow any extra node to try to build on top of any other node   - I think while we possibly do want to do this - I think we want to restrict which nodes extend what, or have  some way to stop nodes being extended unless they explicitly declare they can be.
+>
+> Finally I go back to the overall "bigger picture" thought... Is dashboard the right thing to extend ? -  seeing as it is based on Angular 1 - and we don't want to move to typescript / Angular4,5,etc
